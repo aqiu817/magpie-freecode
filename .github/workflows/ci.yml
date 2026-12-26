@@ -20,8 +20,9 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - name: Test
-        # glob 加引号交给 node --test 自己展开（windows pwsh 不展开裸 glob）。
-        run: node --test "test/*.test.mjs"
+        # 无参数形式：node --test 默认递归找 *.test.* 文件，node 20/22/24 +
+        # bash/pwsh 全兼容（20 的 --test 不认 glob 参数，pwsh 不展开裸 glob）。
+        run: node --test
 
   bun:
     name: bun smoke (plugin host runtime)
