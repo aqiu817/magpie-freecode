@@ -1,0 +1,47 @@
+{
+  "name": "magpie-freecode",
+  "version": "0.1.0",
+  "description": "OpenCode provider plugin: freecode.sh hosted models for magpie — device-flow sign-in, DPoP self-proof (ES256), per-account device identity, quota and daily voucher; talks straight to the upstream Anthropic Messages API, no local gateway",
+  "type": "module",
+  "main": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "lib",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "magpie",
+    "magpie-plugin",
+    "freecode",
+    "auth",
+    "provider"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "license": "Apache-2.0",
+  "author": "aqiu817",
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aqiu817/magpie-freecode.git"
+  },
+  "homepage": "https://github.com/aqiu817/magpie-freecode#readme",
+  "bugs": "https://github.com/aqiu817/magpie-freecode/issues",
+  "magpie": {
+    "name": "FreeCode",
+    "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwZjE3MmEiLz48cGF0aCBkPSJNMjAgNDRWMjBoMjJ2OEgyOXY2aDExdjhIMjl2MnoiIGZpbGw9IiMzOGJkZjgiLz48L3N2Zz4=",
+    "maxConcurrency": 3,
+    "summary": {
+      "en": "Use freecode.sh hosted models in magpie: device-flow sign-in with DPoP self-proof and a per-account device identity, quota card and daily voucher. Talks straight to the upstream Anthropic Messages API — no local gateway. The protocol layer is vendored from the FreeCode2API reference implementation (MIT).",
+      "zh": "把 freecode.sh 托管的免费模型接入 magpie：设备码登录 + DPoP 自证 + 按账号设备身份，含用量卡片与每日凭证。进程内直连上游 Anthropic Messages 协议，不需要本地网关。协议层移植自 FreeCode2API 的参考实现（MIT）。"
+    }
+  }
+}
