@@ -20,7 +20,8 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - name: Test
-        run: node --test test/*.test.mjs
+        # 目录形式：windows runner 的 pwsh 不展开 test/*.test.mjs glob。
+        run: node --test test/
 
   bun:
     name: bun smoke (plugin host runtime)
