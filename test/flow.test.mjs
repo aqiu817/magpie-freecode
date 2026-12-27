@@ -5,6 +5,7 @@ import http from "node:http";
 import { verifyProof, validJwk } from "../lib/dpop.mjs";
 import { FreecodeAuthPlugin } from "../lib/plugin.mjs";
 import { detectIdentity, installIdForSalt } from "../lib/identity.mjs";
+import { currentClientVersion as CLIENT_VERSION } from "../lib/constants.mjs";
 
 // fakeUpstream 模拟 freecode 上游（device/token/session/catalog/messages/usage/voucher）。
 function fakeUpstream() {
@@ -238,8 +239,8 @@ test("设备登录 → 模型 → 推理头 → 403 登记自愈 → 刷新 → 
     });
     assert.equal(res.status, 200);
     const h = state.lastInferenceHeaders;
-    assert.equal(h["x-freecode-version"], "0.1.0-rc.2037");
-    assert.equal(h["user-agent"], "FreeCode/0.1.0-rc.2037");
+    assert.equal(h["x-freecode-version"], CLIENT_VERSION());
+    assert.equal(h["user-agent"], `FreeCode/${CLIENT_VERSION()}`);
     assert.equal(h["x-freecode-surface"], "desktop");
     assert.equal(h["x-freecode-conversation"], "sess-1");
     assert.equal(h["x-freecode-conversation-created-at"], createdAt);
