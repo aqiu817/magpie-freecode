@@ -19,7 +19,7 @@
 // （见插件开发文档「模块导出什么」）：
 //   FreecodePlugin() → 供应商 `freecode`
 
-import { PROVIDER_ID, setClientVersion } from "./lib/constants.mjs";
+import { PROVIDER_ID, setClientVersion, setEngineVersion } from "./lib/constants.mjs";
 import { validJwk } from "./lib/dpop.mjs";
 import { makeClient, newAccountIdentity } from "./lib/client.mjs";
 import { FreecodeAuthPlugin } from "./lib/plugin.mjs";
@@ -137,10 +137,13 @@ async function makeFreecode() {
 }
 
 export const FreecodePlugin = async function freecodePlugin(input = {}) {
-  // 上游对过旧 x-freecode-version 直接 409 client_update_required（free-pi 强更门
-  // 同款对策）：options.clientVersion 免改码覆盖，工厂每次实例化时生效。
+  // 上游对过旧 x-freecode-version 直接 409 client_update_required、对推理请求的
+  // 非 Desktop 引擎 UA 回 403 desktop_client_required（2026-12-27 起）：
+  // options.clientVersion / options.engineVersion 都可免改码覆盖。
   const v = input?.magpie?.options?.clientVersion
   if (typeof v === "string" && v.trim()) setClientVersion(v)
+  const ev = input?.magpie?.options?.engineVersion
+  if (typeof ev === "string" && ev.trim()) setEngineVersion(ev)
   return makeFreecode()
 }
 

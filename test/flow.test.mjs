@@ -5,7 +5,7 @@ import http from "node:http";
 import { verifyProof, validJwk } from "../lib/dpop.mjs";
 import { FreecodeAuthPlugin } from "../lib/plugin.mjs";
 import { detectIdentity, installIdForSalt } from "../lib/identity.mjs";
-import { currentClientVersion as CLIENT_VERSION } from "../lib/constants.mjs";
+import { currentClientVersion as CLIENT_VERSION, currentEngineVersion as ENGINE_VERSION } from "../lib/constants.mjs";
 
 // fakeUpstream 模拟 freecode 上游（device/token/session/catalog/messages/usage/voucher）。
 function fakeUpstream() {
@@ -240,10 +240,17 @@ test("设备登录 → 模型 → 推理头 → 403 登记自愈 → 刷新 → 
     assert.equal(res.status, 200);
     const h = state.lastInferenceHeaders;
     assert.equal(h["x-freecode-version"], CLIENT_VERSION());
-    assert.equal(h["user-agent"], `FreeCode/${CLIENT_VERSION()}`);
+    // 推理请求的 UA 是桌面端引擎标识（desktop_client_required 门，2026-12-27 起）。
+    assert.equal(h["user-agent"], `opencode/latest/${ENGINE_VERSION()}/cli`);
+    assert.ok(h["x-freecode-account-turn"], "推理请求必须带 turn 头");
+    // rc.2043 resumable 协议：conversation 必须是 ses_freecode_chat_<32hex>。
+    assert.match(h["x-freecode-conversation"], /^ses_freecode_chat_[0-9a-f]{32}$/);
+    assert.equal(h["x-freecode-resumable"], "1");
+    assert.equal(h["x-freecode-inference-progress"], "1");
     assert.equal(h["x-freecode-surface"], "desktop");
-    assert.equal(h["x-freecode-conversation"], "sess-1");
-    assert.equal(h["x-freecode-conversation-created-at"], createdAt);
+    // rc.2043：conversation 由插件按上游格式生成（不再透传 magpie sessionID 原文）。
+    assert.match(h["x-freecode-conversation"], /^ses_freecode_chat_[0-9a-f]{32}$/);
+    assert.ok(h["x-freecode-conversation-created-at"]);
     assert.equal(h["x-freecode-installation"], auth.installId);
     assert.equal(h["x-magpie-caller-agent"], undefined, "magpie 的回调头不应带给上游");
     // 指纹必须是按该账号盐派生的（不是主机指纹）。

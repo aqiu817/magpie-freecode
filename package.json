@@ -1,6 +1,6 @@
 {
   "name": "magpie-freecode",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "OpenCode provider plugin: freecode.sh hosted models for magpie — device-flow sign-in, DPoP self-proof (ES256), per-account device identity, quota and daily voucher; talks straight to the upstream Anthropic Messages API, no local gateway",
   "type": "module",
   "main": "./index.mjs",
